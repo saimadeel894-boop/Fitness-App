@@ -1,65 +1,128 @@
-import Image from "next/image";
+import { Bell, Heart, Moon, Droplets, Flame, TrendingUp } from "lucide-react";
+import DailyActivity from "@/components/DailyActivity";
+import DashboardCard from "@/components/DashboardCard";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="space-y-8 animate-in fade-in duration-1000">
+      {/* Header */}
+      <header className="flex justify-between items-center">
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-primary/60 border-2 border-white/10 flex items-center justify-center shadow-lg">
+            <span className="text-white font-black text-xl italic">A</span>
+          </div>
+          <div>
+            <h1 className="text-[10px] font-black text-foreground/40 uppercase tracking-[0.2em]">Welcome back</h1>
+            <p className="text-xl font-black tracking-tight">Alex Johnson</p>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <button className="relative p-3 bg-card rounded-2xl border border-white/5 hover:bg-card/80 transition-all hover:scale-105 active:scale-95 shadow-lg">
+          <Bell size={22} className="text-foreground/70" />
+          <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-primary rounded-full border-2 border-card"></span>
+        </button>
+      </header>
+
+      {/* Main Feature Card */}
+      <DailyActivity />
+
+      {/* Metrics Grid */}
+      <section className="grid grid-cols-2 gap-5">
+        <DashboardCard
+          title="Heart Rate"
+          value="120"
+          unit="bpm"
+          icon={<Heart size={20} fill="currentColor" />}
+          variant="primary"
+          subtitle="Normal"
+        >
+          {/* Small sparkline placeholder */}
+          <div className="h-8 flex items-end gap-0.5 opacity-30">
+            {[40, 70, 45, 90, 65, 80].map((h, i) => (
+              <div key={i} className="flex-1 bg-primary rounded-full" style={{ height: `${h}%` }}></div>
+            ))}
+          </div>
+        </DashboardCard>
+
+        <DashboardCard
+          title="Sleep"
+          value="8"
+          unit="h"
+          icon={<Moon size={20} fill="currentColor" />}
+          variant="secondary"
+          subtitle="Deep Sleep"
+        >
+          <div className="h-8 flex items-end gap-0.5 opacity-30">
+            {[60, 40, 80, 50, 70, 90].map((h, i) => (
+              <div key={i} className="flex-1 bg-secondary rounded-full" style={{ height: `${h}%` }}></div>
+            ))}
+          </div>
+        </DashboardCard>
+
+        <DashboardCard
+          title="Water Intake"
+          value="2.5"
+          unit="L"
+          icon={<Droplets size={20} fill="currentColor" />}
+          variant="accent"
+          subtitle="Goal: 4L"
+        >
+          <div className="w-full bg-accent/20 h-1.5 rounded-full mt-2 overflow-hidden">
+            <div className="bg-[#00ACC1] h-full rounded-full" style={{ width: '62.5%' }}></div>
+          </div>
+        </DashboardCard>
+
+        <DashboardCard
+          title="Calories"
+          value="1,450"
+          unit="kcal"
+          icon={<Flame size={20} fill="currentColor" />}
+          variant="success"
+          subtitle="Active Burn"
+        >
+          <div className="h-8 flex items-end gap-0.5 opacity-30">
+            {[30, 60, 40, 70, 55, 85].map((h, i) => (
+              <div key={i} className="flex-1 bg-success rounded-full" style={{ height: `${h}%` }}></div>
+            ))}
+          </div>
+        </DashboardCard>
+      </section>
+
+      {/* Weekly Activity Section */}
+      <section className="bg-card p-6 rounded-4xl border border-white/5 space-y-6 shadow-xl">
+        <div className="flex justify-between items-center">
+          <div>
+            <h2 className="font-black text-lg tracking-tight">Weekly Activity</h2>
+            <p className="text-[10px] font-bold text-foreground/40 uppercase tracking-widest">+12.5% from last week</p>
+          </div>
+          <div className="bg-background/50 p-1.5 rounded-xl border border-white/5 flex gap-1">
+            <span className="px-3 py-1 bg-primary text-[10px] font-black text-white rounded-lg shadow-lg uppercase">Week</span>
+            <span className="px-3 py-1 text-[10px] font-black text-foreground/30 uppercase cursor-pointer hover:text-foreground/50">Month</span>
+          </div>
         </div>
-      </main>
+
+        {/* Bar Chart Placeholder */}
+        <div className="h-40 flex items-end justify-between gap-3 px-2">
+          {[
+            { day: 'Mon', h: 40 },
+            { day: 'Tue', h: 70 },
+            { day: 'Wed', h: 45 },
+            { day: 'Thu', h: 90, active: true },
+            { day: 'Fri', h: 65 },
+            { day: 'Sat', h: 80 },
+            { day: 'Sun', h: 55 },
+          ].map((item, i) => (
+            <div key={i} className="flex-1 flex flex-col items-center gap-3 group">
+              <div className="relative w-full flex items-end justify-center h-28">
+                <div
+                  className={`w-full rounded-full transition-all duration-500 group-hover:opacity-100 ${item.active ? 'bg-primary shadow-[0_0_15px_rgba(255,129,75,0.4)]' : 'bg-primary/20 opacity-60'}`}
+                  style={{ height: `${item.h}%` }}
+                ></div>
+              </div>
+              <span className={`text-[10px] font-bold transition-colors ${item.active ? 'text-primary' : 'text-foreground/30'}`}>{item.day}</span>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

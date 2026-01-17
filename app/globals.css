@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #FF814B;
+  /* Coral */
+  --color-secondary: #6B7FD7;
+  /* Glaucous */
+  --color-accent: #BCEDF6;
+  /* Non Photo Blue */
+  --color-success: #D0F8D2;
+  /* Nyanza */
+  --color-background: #1E1E19;
+  /* Eerie Black from Figma */
+  --color-foreground: #FFFFFF;
+
+  --color-card: #2A2A2B;
+  --color-border: #3A3A3B;
+
+  --font-sans: var(--font-outfit);
+
+  --radius-3xl: 2rem;
+  --radius-4xl: 2.5rem;
+
+  --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+@utility glass {
+  background: rgba(42, 42, 43, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #1E1E1F;
+  --foreground: #FFFFFF;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1E1E1F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3A3A3B;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4A4A4B;
 }
